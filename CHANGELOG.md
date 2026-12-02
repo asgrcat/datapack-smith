@@ -2,6 +2,12 @@
 
 このファイルは、スキルと付属ハーネスの利用者へ影響する変更を記録します。
 
+## 2026.12.1
+
+- Java Edition `26.4-pre-3`プロファイルを追加（data pack format 128.2、Pre-Release 2を継承）
+- Dispenserの対象面、jigsawのpool参照、Sulfur Cubeの位置依存効果、コンテナ付き乗り物のdrop処理を収録
+- OKF索引と、同一formatの開発バージョンを個別に解決する検査を更新
+
 ## 2026.11.8
 
 - Java Edition `26.4-pre-2`プロファイルを追加（data pack format 128.2、Pre-Release 1を継承）

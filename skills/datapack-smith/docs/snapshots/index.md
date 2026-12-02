@@ -32,6 +32,7 @@
 - [Java Edition 26.4 Snapshot 9](26.4-snapshot-9.md) - Java Edition 26.4-snapshot-9のformat 128.0、Dispenserのデータ駆動化、2D local座標と修正差分。
 - [Java Edition 26.4 Pre-Release 1](26.4-pre-1.md) - Java Edition 26.4-pre-1のformat 128.1、tooltipのsplit_lines、upscaleの軸順とコマンド・loot・Dispenserの修正差分。
 - [Java Edition 26.4 Pre-Release 2](26.4-pre-2.md) - Java Edition 26.4-pre-2のformat 128.2、壁の形状を制御するblock tag、jigsawとblock state providerの修正。
+- [Java Edition 26.4 Pre-Release 3](26.4-pre-3.md) - Java Edition 26.4-pre-3のformat 128.2、Dispenserの面判定、jigsawのpool参照、Sulfur Cubeの位置依存効果と構造NBTのDataVersion差分。
 
 ## Playbook
 

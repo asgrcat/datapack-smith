@@ -1,5 +1,10 @@
 # Knowledge更新履歴
 
+## 2026-12-02
+
+- **追加**: [26.4 Pre-Release 3](snapshots/26.4-pre-3.md)（format 128.2）を収録。Dispenserの面判定、jigsawのpool参照、Sulfur Cubeの移動時の位置依存効果を記録。
+- **検証**: 生成物10,466ファイルの一致と、構造NBT 1,511件のDataVersion更新（5132 → 5133）を確認。公式記事とJARの比較に基づき、Pre-Release 1から再掲された2件の修正箇所を明記。
+
 ## 2026-11-28
 
 - **追加**: [26.4 Pre-Release 2](snapshots/26.4-pre-2.md)（format 128.2）を収録。壁形状tag、jigsawの候補配置、block state provider、効果コマンドの失敗表示を記録。

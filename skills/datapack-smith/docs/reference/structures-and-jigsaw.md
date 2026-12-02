@@ -3,7 +3,7 @@ type: "Reference"
 title: "Structure NBT、jigsaw、worldgen structure"
 description: "structure NBT、template pool、processor、structure set、jigsaw、GameTest"
 tags: ["minecraft-java", "reference", "structures-and-jigsaw"]
-sources: [{"id": "source-d3a888b74b", "resource": "対象server JARのvanilla structure、template pool、processor、structure、structure set", "title": "対象server JARのvanilla structure、template pool、processor、structure、structure set"}, {"id": "source-1297269d29", "resource": "/versions/catalog.md", "title": "`../versions/<version>.md`"}, {"id": "pre-2", "resource": "/snapshots/26.4-pre-2.md", "title": "Java Edition 26.4 Pre-Release 2"}]
+sources: [{"id": "source-d3a888b74b", "resource": "対象server JARのvanilla structure、template pool、processor、structure、structure set", "title": "対象server JARのvanilla structure、template pool、processor、structure、structure set"}, {"id": "source-1297269d29", "resource": "/versions/catalog.md", "title": "`../versions/<version>.md`"}, {"id": "pre-2", "resource": "/snapshots/26.4-pre-2.md", "title": "Java Edition 26.4 Pre-Release 2"}, {"id": "pre-3", "resource": "/snapshots/26.4-pre-3.md", "title": "Java Edition 26.4 Pre-Release 3"}]
 ---
 
 # Structure NBT、jigsaw、worldgen structure
@@ -276,3 +276,9 @@ JARの`StructurePoolElement`、`CornerConstraint`と`DensityPredicate` codecで�
 `26.4-pre-2`では`corner_constraint`を満たした場合に配置候補の領域を確保します。制約が候補を棄却した場合、その領域を確保せず後続の候補を試します。fieldの配置・型・値域はSnapshot 6から継承します。生成結果を比較するときは、棄却候補の直後に同じ領域へ収まる候補を含めます。[^pre-2]
 
 [^pre-2]: [Java Edition 26.4 Pre-Release 2の公式資料・JAR照合](../snapshots/26.4-pre-2.md)
+
+## 26.4 Pre-Release 3のpool参照
+
+jigsaw blockの生成操作では、`pool`がtemplate pool registryで解決できない場合にログを記録して生成を中止します。対象packにtemplate poolが含まれ、jigsawの`pool`が登録済みIDと一致することを確認します。Pre-Release 2の`corner_constraint`による候補の棄却処理は継承します。[^pre-3]
+
+[^pre-3]: [Java Edition 26.4 Pre-Release 3の公式資料・JAR照合](../snapshots/26.4-pre-3.md)

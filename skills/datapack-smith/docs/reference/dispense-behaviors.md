@@ -3,7 +3,7 @@ type: "Reference"
 title: "Dispenserのデータ駆動behavior"
 description: "26.4 Snapshot 9で追加されたdispense_behaviorの書式・動作順序と26.4 Pre-Release 1の変更。"
 tags: ["minecraft-java", "dispense-behavior", "item-components", "26.4-snapshot-9", "26.4-pre-1"]
-sources: [{"id": "snapshot-9", "resource": "/snapshots/26.4-snapshot-9.md", "title": "Java Edition 26.4 Snapshot 9"}, {"id": "pre-1", "resource": "/snapshots/26.4-pre-1.md", "title": "Java Edition 26.4 Pre-Release 1"}]
+sources: [{"id": "snapshot-9", "resource": "/snapshots/26.4-snapshot-9.md", "title": "Java Edition 26.4 Snapshot 9"}, {"id": "pre-1", "resource": "/snapshots/26.4-pre-1.md", "title": "Java Edition 26.4 Pre-Release 1"}, {"id": "pre-3", "resource": "/snapshots/26.4-pre-3.md", "title": "Java Edition 26.4 Pre-Release 3"}]
 ---
 
 # Dispenserのデータ駆動behavior
@@ -121,3 +121,9 @@ Boat／Minecart itemは`minecraft:entity_data`をdefault componentとして持�
 registry・vanilla JSON・default component、順序と停止の処理、projectileの必須fieldと音のcodecを対象JARで照合しました。list codecの実行で配置→drop例とprojectile例、空listの受理、projectileの必須field不足の拒否も確認しました。ここにあるpack／command例のserver reloadと機能検証は未実施です。
 
 [^snapshot-9]: [Java Edition 26.4 Snapshot 9の公式資料・JAR照合](../snapshots/26.4-snapshot-9.md)
+
+## 26.4 Pre-Release 3のtransform_blockの対象面
+
+`transform_block`はDispenserの正面のblockを対象にし、そのblockのDispenser側の面を使います。上向きのDispenserは対象blockの下面へ作用するため、下面を`disallowed_faces`で除外するvanillaの耕作ruleでは変換できません。behavior objectとtransformer参照の書式は継承します。[^pre-3]
+
+[^pre-3]: [Java Edition 26.4 Pre-Release 3の公式資料・JAR照合](../snapshots/26.4-pre-3.md)
