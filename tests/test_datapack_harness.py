@@ -9,6 +9,7 @@ import queue
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from typing import Any
 from unittest import mock
@@ -1355,6 +1356,129 @@ class JsonCatalogTests(unittest.TestCase):
                 ["string"],
                 catalog["observed_shapes"]["worldgen"]["fields"]["$.type"],
             )
+
+
+class GameTestTests(unittest.TestCase):
+    def test_xml_requires_tests_and_rejects_vanilla_failure_markers(self) -> None:
+        cases = (
+            (b"<testsuite/>", "ran no tests"),
+            (b"<testsuite>", "invalid GameTest XML report"),
+            (b"<other><testcase/></other>", "expected testsuite"),
+            (b'<testsuite><testcase name="example:required"><failure/></testcase></testsuite>',
+             "example:required"),
+            (b'<testsuite><testcase name="example:optional"><skipped/></testcase></testsuite>',
+             "example:optional"),
+        )
+        for xml, message in cases:
+            with self.subTest(message=message):
+                with self.assertRaisesRegex(HARNESS.HarnessError, message):
+                    HARNESS.gametest_report_count(xml)
+        self.assertEqual(
+            2, HARNESS.gametest_report_count(b"<testsuite><testcase/><testcase/></testsuite>")
+        )
+
+    def test_cli_runs_the_exact_game_test_launcher_in_a_disposable_world(self) -> None:
+        xml = b'<testsuite><testcase name="example:smoke"/></testsuite>'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pack = root / "pack"
+            pack.mkdir()
+            (pack / "pack.mcmeta").write_text("{}", encoding="utf-8")
+            tests = root / "tests.zip"
+            with zipfile.ZipFile(tests, "w") as archive:
+                archive.writestr("pack.mcmeta", "{}")
+            jar = root / "server.jar"
+            report = root / "build" / "gametest.xml"
+            log = root / "build" / "gametest.log"
+
+            def launch(command, *, cwd, **options):
+                self.assertNotEqual(root, cwd)
+                self.assertIn("-DbundlerMainClass=net.minecraft.gametest.Main", command)
+                self.assertEqual(str(jar), command[command.index("-jar") + 1])
+                self.assertEqual("example:*", command[command.index("--tests") + 1])
+                self.assertEqual(120, options["timeout"])
+                packs = Path(command[command.index("--packs") + 1])
+                self.assertEqual(cwd, packs.parent)
+                self.assertTrue((packs / "0-pack" / "pack.mcmeta").is_file())
+                self.assertTrue((packs / "1-tests.zip").is_file())
+                self.assertEqual(cwd / "world", Path(command[command.index("--universe") + 1]))
+                self.assertFalse((cwd / "world").exists())
+                Path(command[command.index("--report") + 1]).write_bytes(xml)
+                return HARNESS.subprocess.CompletedProcess(command, 0, b"GameTest log\n")
+
+            with (
+                mock.patch.object(HARNESS, "fetch_release", return_value=(jar, {})) as fetch,
+                mock.patch.object(HARNESS.subprocess, "run", side_effect=launch),
+                contextlib.redirect_stdout(io.StringIO()) as stdout,
+            ):
+                status = HARNESS.main([
+                    "gametest", "1.21.5", str(pack), "--test-pack", str(tests),
+                    "--tests", "example:*", "--report", str(report), "--log", str(log),
+                    "--java", sys.executable, "--accept-eula",
+                ])
+            fetch.assert_called_once_with("1.21.5", Path(".cache/minecraft"))
+            self.assertEqual(0, status)
+            self.assertIn("passed on 1.21.5: 1 test(s)", stdout.getvalue())
+            self.assertEqual(xml, report.read_bytes())
+            self.assertEqual(b"GameTest log\n", log.read_bytes())
+
+    def test_gametest_rejects_early_errors_before_fetching(self) -> None:
+        calls = (
+            ("1.21.4", ["--accept-eula"], "1.21.5 or newer"),
+            ("26.3", [], "requires explicit --accept-eula"),
+            ("26.4-rc-1", ["--accept-eula"], "invalid GameTest pack"),
+        )
+        for version, flags, message in calls:
+            with (
+                self.subTest(version=version),
+                mock.patch.object(HARNESS, "fetch_release") as fetch,
+                contextlib.redirect_stderr(io.StringIO()) as stderr,
+            ):
+                status = HARNESS.main([
+                    "gametest", version, "absent-pack", "--tests", "example:smoke",
+                    "--report", "unused.xml", "--java", sys.executable, *flags,
+                ])
+                self.assertEqual(1, status)
+                self.assertIn(message, stderr.getvalue())
+                fetch.assert_not_called()
+
+    def test_fresh_report_and_process_status_are_required(self) -> None:
+        xml = b'<testsuite><testcase name="example:smoke"/></testsuite>'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pack = root / "pack"
+            pack.mkdir()
+            (pack / "pack.mcmeta").write_text("{}", encoding="utf-8")
+            report = root / "report.xml"
+            report.write_bytes(xml)
+            log = root / "gametest.log"
+
+            def exit_game(command, **options):
+                Path(command[command.index("--report") + 1]).write_bytes(xml)
+                return HARNESS.subprocess.CompletedProcess(command, 7, b"Java error\n")
+
+            cases = (
+                (mock.Mock(return_value=HARNESS.subprocess.CompletedProcess([], 0, b"")),
+                 "no fresh GameTest XML report"),
+                (exit_game, "GameTest exited with 7"),
+                (mock.Mock(side_effect=HARNESS.subprocess.TimeoutExpired([], 1, output=b"starting\n")),
+                 "GameTest timed out after 1s"),
+            )
+            for launch, message in cases:
+                with (
+                    self.subTest(message=message),
+                    mock.patch.object(HARNESS, "fetch_release", return_value=(root / "server.jar", {})),
+                    mock.patch.object(HARNESS.subprocess, "run", side_effect=launch),
+                    contextlib.redirect_stderr(io.StringIO()) as stderr,
+                ):
+                    status = HARNESS.main([
+                        "gametest", "26.3", str(pack), "--tests", "example:smoke",
+                        "--report", str(report), "--log", str(log), "--timeout", "1",
+                        "--java", sys.executable, "--accept-eula",
+                    ])
+                self.assertEqual(1, status)
+                self.assertIn(message, stderr.getvalue())
+            self.assertEqual(b"starting\n", log.read_bytes())
 
 
 class ServerLogTests(unittest.TestCase):

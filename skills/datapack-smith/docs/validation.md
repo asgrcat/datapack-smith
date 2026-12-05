@@ -170,6 +170,7 @@ vanilla に例がない data-driven registry は、対象バージョンの公�
 
 1.21.5 以降は data-driven GameTest を pack に含められます。決定的な関数/ブロック挙動は `test_instance` と structure で自動化できます。
 
+- [GameTestの作成と実行](gametest.md)に沿ってテストを作り、ハーネスの `gametest` で対象を指定して実行
 - `/test` で対象 test を実行
 - server JAR の `net.minecraft.gametest.Main` entry point から CI 実行が可能
 - JSON codec の load 成功だけでなく、score、block、entity、loot の結果を assertion にする

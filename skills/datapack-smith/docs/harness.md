@@ -1,7 +1,7 @@
 ---
 type: "Playbook"
 title: "実行ハーネス"
-description: "プロファイルと移行経路の解決、JAR取得、report生成、静的検査とserver検証の実行手順。"
+description: "プロファイルと移行経路の解決、JAR取得、report生成、静的検査、server検証とGameTestの実行手順。"
 tags: ["minecraft-java", "harness"]
 sources: [{"resource": "/sources.md", "title": "資料と検証方針", "id": "source-d11281c5d9"}]
 ---
@@ -256,6 +256,12 @@ release前には、EULAへ同意できる隔離環境でバージョンごとに
 
 各バージョンで `--expect-log` を指定し、成功logを保存します。実行していないバージョンについて「server-test互換性確認済み」と記録しません。
 
+### バニラGameTestの実行
+
+`gametest <version> <pack> --tests <selector> --report <path> --accept-eula` は、1.21.5以降の収録済みバージョンで、公式server JARのGameTest用起動口を実行します。packは展開済みのdirectoryまたは直下に `pack.mcmeta` があるZIPを指定します。別個のテストpackがあれば `--test-pack <path>` を追加できます。テストpackが複数ある場合はこのオプションを繰り返し、同じresource IDを重ねない構成にします。
+
+packを一時ディレクトリへ複製し、取得・SHA-1検証済みのJARを一時worldで実行します。必要なら `--java`、`--cache-dir`、`--timeout`（既定120秒）、`--log` を指定します。今回生成されたXMLは失敗時も保存します。XMLが生成されなかった場合はその旨を報告するため、前回のXMLと区別するには実行ごとに別の出力先を指定します。0件、必須・任意テストの失敗、異常終了はいずれも失敗です。テストの作成と実行例は[GameTest手順](gametest.md)を参照してください。
+
 ## 保証レベル
 
 | 段階 | 保証 |
@@ -266,7 +272,7 @@ release前には、EULAへ同意できる隔離環境でバージョンごとに
 | `reports` | 対象バージョンのcommand graph・registry・vanilla data |
 | `validate-pack` | pack構造と一部参照の静的検査 |
 | `server-test` | exact serverでpack有効化、reload完了、既知load error不在を検査 |
-| GameTest/client E2E | gameplay要件の結果 |
+| `gametest` / client E2E | 実行したgameplayテストの結果 |
 
 `server-test`に成功しても、player入力、camera、AI、乱数、multiplayer、chunk unloadの要件までは保証しません。[`validation.md`](validation.md) と [`gameplay-requirements.md`](gameplay-requirements.md) の機能testを追加します。
 

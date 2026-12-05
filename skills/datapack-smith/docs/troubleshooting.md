@@ -10,6 +10,8 @@ sources: [{"resource": "/sources.md", "title": "資料と検証方針", "id": "s
 
 まず対象のexact version、project設定、実行したcommand、最初のerrorを確認します。後続の`unknown function`が、先行するfunction parse errorの結果である場合があります。形式番号だけを書き換えて警告を消す修正はしません。
 
+pack全体や変更差分から潜在的な問題を探す場合は、[バグのレビュー手順](bug-review.md)を参照します。
+
 ## 症状から切り分ける
 
 | 症状 | 確認する証拠 | 修正・次の検査 |

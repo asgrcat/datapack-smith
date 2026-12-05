@@ -75,6 +75,7 @@ AIは利用中の環境を判別し、スキル一式を対応する領域へ配
 - 単一バージョン実装、既存データパックの移行、複数バージョン対応
 - scoreboard、storage、entity tagを使う状態管理とmigration設計
 - 静的検査、公式server JARのreport照合、任意のserver reload検査
+- [読み取り専用のバグレビュー](skills/datapack-smith/docs/bug-review.md)と[バニラGameTestの作成・実行](skills/datapack-smith/docs/gametest.md)
 - 実行済み検証と未実施検証を分けた結果報告
 
 ## 安全な動作

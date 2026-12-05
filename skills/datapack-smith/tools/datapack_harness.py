@@ -20,6 +20,8 @@ import tempfile
 import threading
 import time
 import urllib.request
+import xml.etree.ElementTree as ET
+import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import Any, Iterable
@@ -2064,6 +2066,124 @@ def print_validation(result: ValidationResult) -> int:
     return 0
 
 
+def stage_gametest_packs(packs: Iterable[Path], directory: Path) -> None:
+    directory.mkdir()
+    for index, pack in enumerate(packs):
+        destination = directory / f"{index}-{pack.name}"
+        if (pack / "pack.mcmeta").is_file():
+            copy_pack(pack, destination)
+        elif pack.is_file() and pack.suffix == ".zip":
+            try:
+                with zipfile.ZipFile(pack) as archive:
+                    if not archive.getinfo("pack.mcmeta").is_dir():
+                        shutil.copyfile(pack, destination)
+                        continue
+            except (KeyError, zipfile.BadZipFile):
+                pass
+            raise HarnessError(
+                f"invalid GameTest ZIP pack: {pack}; expected pack.mcmeta at the root"
+            )
+        else:
+            raise HarnessError(f"invalid GameTest pack: {pack}; expected a pack directory or ZIP")
+
+
+def gametest_report_count(report: bytes) -> int:
+    try:
+        suite = ET.fromstring(report)
+    except ET.ParseError as error:
+        raise HarnessError(f"invalid GameTest XML report: {error}") from error
+    if suite.tag != "testsuite":
+        raise HarnessError("invalid GameTest XML report: expected testsuite")
+    cases = suite.findall("testcase")
+    if not cases:
+        raise HarnessError("GameTest ran no tests; check the test selector and test packs")
+    # Mojang's reporter uses <skipped> for optional tests that failed.
+    failures = [
+        case.get("name", "<unnamed>")
+        for case in cases
+        if any(child.tag in {"failure", "error", "skipped"} for child in case)
+    ]
+    if failures:
+        raise HarnessError(f"GameTest failed ({len(failures)}/{len(cases)}): {', '.join(failures)}")
+    return len(cases)
+
+
+def run_gametest(args: argparse.Namespace, profiles: dict[str, dict[str, Any]]) -> int:
+    chain = resolve_chain(args.version, profiles)
+    if not any(profile["version"] == "1.21.5" for profile in chain):
+        raise HarnessError("gametest requires Java Edition 1.21.5 or newer")
+    if not args.accept_eula:
+        raise HarnessError("gametest requires explicit --accept-eula")
+    if not args.tests.strip() or args.timeout <= 0:
+        raise HarnessError("gametest requires a non-empty --tests selector and a positive --timeout")
+    java = shutil.which(args.java)
+    if java is None:
+        raise HarnessError(f"Java executable not found: {args.java}")
+
+    packs = [path.resolve() for path in (args.pack, *args.test_pack)]
+    report = args.report.resolve()
+    log = args.log.resolve() if args.log else None
+    pack_inputs = set(packs) | {pack / "pack.mcmeta" for pack in packs if pack.is_dir()}
+    if report == log or report in pack_inputs or log in pack_inputs:
+        raise HarnessError("GameTest inputs, XML report and log must have distinct paths")
+
+    with tempfile.TemporaryDirectory(prefix="datapack-smith-gametest-") as temporary:
+        root = Path(temporary)
+        pack_dir = root / "packs"
+        stage_gametest_packs(packs, pack_dir)
+        jar, _ = fetch_release(args.version, args.cache_dir)
+        raw_report = root / "gametest.xml"
+        (root / "eula.txt").write_text("eula=true\n", encoding="utf-8")
+        command = [
+            str(Path(java).resolve()),
+            "-DbundlerMainClass=net.minecraft.gametest.Main",
+            "-jar", str(jar.resolve()),
+            "--packs", str(pack_dir),
+            "--tests", args.tests,
+            "--report", str(raw_report),
+            "--universe", str(root / "world"),
+        ]
+        try:
+            completed = subprocess.run(
+                command,
+                cwd=root,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                timeout=args.timeout,
+                check=False,
+            )
+            output = completed.stdout
+            process_error = (
+                f"GameTest exited with {completed.returncode}" if completed.returncode else None
+            )
+        except subprocess.TimeoutExpired as error:
+            output = error.output or b""
+            process_error = f"GameTest timed out after {args.timeout}s"
+
+        log_text = output.decode("utf-8", errors="replace")
+        if log:
+            log.parent.mkdir(parents=True, exist_ok=True)
+            log.write_bytes(output)
+        elif log_text:
+            print(log_text, file=sys.stderr, end="")
+
+        if not raw_report.is_file():
+            detail = f"{process_error}; " if process_error else ""
+            raise HarnessError(f"{detail}no fresh GameTest XML report; check the test selector and log")
+        xml = raw_report.read_bytes()
+        report.parent.mkdir(parents=True, exist_ok=True)
+        report.write_bytes(xml)
+        count = gametest_report_count(xml)
+        if process_error:
+            raise HarnessError(process_error)
+        load_errors = server_log_errors(log_text)
+        if load_errors:
+            raise HarnessError(f"GameTest log contains load errors: {', '.join(load_errors)}")
+        print(f"GameTest passed on {args.version}: {count} test(s); XML report: {args.report}")
+        return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -2151,6 +2271,25 @@ def build_parser() -> argparse.ArgumentParser:
         help="require this literal marker in the reload log; repeatable",
     )
     server.add_argument("--log", type=Path)
+
+    gametest = subparsers.add_parser(
+        "gametest", help="run vanilla data pack GameTests in a disposable world"
+    )
+    gametest.add_argument("version")
+    gametest.add_argument("pack", type=Path)
+    gametest.add_argument(
+        "--test-pack", type=Path, action="append", default=[],
+        help="load an additional test pack alongside the primary pack; repeatable",
+    )
+    gametest.add_argument(
+        "--tests", required=True, help="vanilla GameTest selection, e.g. 'example:*'"
+    )
+    gametest.add_argument("--report", type=Path, required=True, help="JUnit XML output path")
+    gametest.add_argument("--log", type=Path)
+    gametest.add_argument("--java", default="java")
+    gametest.add_argument("--cache-dir", type=Path, default=Path(".cache/minecraft"))
+    gametest.add_argument("--timeout", type=int, default=120)
+    gametest.add_argument("--accept-eula", action="store_true")
     return parser
 
 
@@ -2275,6 +2414,8 @@ def main(argv: list[str] | None = None) -> int:
                     profiles,
                 )
             )
+        if args.command == "gametest":
+            return run_gametest(args, profiles)
         if args.command == "server-test":
             try:
                 status, log = server_test(

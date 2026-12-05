@@ -2,6 +2,8 @@
 
 ## 2026-12-06
 
+- **追加**: [バグのレビュー手順](bug-review.md)を収録。静的検査、呼び出し元からの挙動確認、GameTestを組み合わせてバグと未確認候補を報告する。
+- **追加**: [バニラGameTestの作成・実行手順](gametest.md)と、対象バージョンの公式JARを一時worldで実行してJUnit XMLを検査する `gametest` コマンドを追加。
 - **追加**: [既存データパックの移行手順](migration.md)を収録。`migration-path`が収録済みプロファイルから次の正式リリースまたは指定バージョンまでの差分を列挙する。
 - **追加**: [26.4 Release Candidate 1](snapshots/26.4-rc-1.md)（format 129.0）を収録。射出behaviorの値域、Straw Bedの破壊音を記録。
 - **検証**: 公式JARの生成reportとMinecraft Wikiを照合し、構造NBT 1,511件のDataVersion更新（5133 → 5134）を確認。

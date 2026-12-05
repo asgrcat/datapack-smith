@@ -74,6 +74,7 @@ If the game version, namespace, output path, or requested validation level is mi
 - Single-release implementation, existing-pack migration, and multi-release support
 - State and migration design using scoreboards, storage, and entity tags
 - Static checks, official server JAR report comparison, and optional server reload checks
+- [Read-only bug reviews](skills/datapack-smith/docs/bug-review.md) and [authoring and running vanilla GameTests](skills/datapack-smith/docs/gametest.md) (Japanese)
 - Clear reporting of completed and unexecuted validation
 
 ## Safety

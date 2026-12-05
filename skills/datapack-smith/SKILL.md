@@ -1,6 +1,6 @@
 ---
 name: datapack-smith
-description: Design, generate, fix, investigate, and validate Minecraft Java Edition data packs for an exact official release or bundled development version. Use to migrate an existing pack to the next release or a specified newer version, or work on .mcfunction, pack.mcmeta, advancements, predicates, loot tables, recipes, item components, world generation, and multi-version support. Not for Bedrock Edition or mod-specific implementations.
+description: Design, generate, review, fix, and validate Minecraft Java Edition data packs for an exact official release or bundled development version. Use to find gameplay bugs, migrate packs, create or run vanilla data pack GameTests, or work on .mcfunction, pack.mcmeta, advancements, predicates, loot tables, recipes, item components, world generation, and multi-version support. Not for Bedrock Edition or mod-specific implementations.
 ---
 
 # Datapack Smith
@@ -16,6 +16,10 @@ The directory containing this `SKILL.md` is `<harness-root>`. It is separate fro
 ## Workflow
 
 For a migration request, first read the [migration playbook](docs/migration.md). An existing `datapack-project.json` describes the current pack until the destination is resolved. Use the migration path to identify every affected version boundary, then apply the normal implementation and validation workflow to the destination.
+
+For a GameTest or a migration regression test, read the [GameTest playbook](docs/gametest.md). Use the exact target version to create native block-based tests and run the requested tests with `gametest`. Use a disposable world and report the behavior each executed test covered.
+
+For a bug-finding or review request, use the [data pack review playbook](docs/bug-review.md) with the exact target version. Check static diagnostics and trace reachable gameplay behavior. Point to the evidence for each finding and distinguish reproducible defects from unresolved candidates. Edit the pack only when a fix is requested.
 
 1. Inspect the user's repository instructions and existing data packs.
 2. If `datapack-project.json` exists, treat it as authoritative. Otherwise, derive values from existing files and the request, and use the [configuration template](templates/datapack-project.json) when generating or modifying a pack. `pack_format` alone cannot uniquely identify the game version. Ask if the target version is unknown. For a new pack, choose a namespace and output path that do not conflict with existing resources. If no validation level is specified, explicitly propose `static`. For investigation-only requests, do not create configuration files or packs.
@@ -75,7 +79,7 @@ When the bundled harness can run, use `tools/datapack_harness.py` according to [
 | `functional` | Recorded functional tests passed | Functional tests passed |
 
 - Proceed with the validation that is possible without requiring the user to set up an unavailable runtime environment.
-- Perform `server` validation only after the user has evaluated the need, Minecraft EULA, and execution environment.
+- Run `server-test` or `gametest` only after the user has evaluated the need, Minecraft EULA, and execution environment.
 - Do not use existing worlds or production servers for validation.
 - Do not report an unexecuted level as successful.
 

@@ -37,3 +37,5 @@ python3 "$DATAPACK_SMITH_ROOT/tools/datapack_harness.py" migration-path 1.20.4 1
 既存project設定はpackの変更とあわせて `target_version` を移行先へ更新し、対応範囲やreportの参照先も必要に応じて揃えます。開発バージョンを対象にする設定は[ハーネスのproject設定](harness.md#0-project設定)に従います。`project-check` と `validate-project` で移行先のpackを検査し、要求レベルと環境に応じて、同じゲームIDのserver reloadと、load/tick・主要機能・既存状態の引き継ぎを検証します。
 
 結果には移行元と移行先、通過したバージョン、packへの変更、未解決箇所、実行済みの検証と実施できなかった検証を含めます。調査だけの依頼では、移行経路と対象ファイルへの影響を示します。
+
+移行先が1.21.5以降で初期化や永続状態の振る舞いを確認する場合は、[GameTest](gametest.md)で同じ期待結果を再検証できます。

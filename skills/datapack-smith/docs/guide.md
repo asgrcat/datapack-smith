@@ -17,7 +17,11 @@ sources: [{"resource": "/sources.md", "title": "資料と検証方針", "id": "s
 
 新規packを実際に組み立てる入口は[実装設計](implementation-contract.md)と[完全例](worked-example.md)、JSONキーを対象バージョンで選ぶ入口は[バージョン別JSON](reference/versioned-json.md)です。既存packの不具合は[診断手順](troubleshooting.md)から切り分けます。
 
+特定の症状に限らず既存packや変更差分から不具合を探す場合は、[バグのレビュー手順](bug-review.md)を参照します。
+
 既存packを次の正式リリース、または指定バージョンまで更新する場合は、[バージョン移行手順](migration.md)から始めます。
+
+バニラのデータパックの振る舞いを自動検証する場合は、[GameTestの作成と実行](gametest.md)を参照します。
 
 Agent Skillから参照する場合も、次の順序で対象仕様を決定します。
 
