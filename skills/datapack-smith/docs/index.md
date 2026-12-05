@@ -26,8 +26,9 @@ okf_version: "0.2"
 - [AI データパック生成契約](ai-authoring.md) - project設定から対象仕様を解決し、データパックを生成・検証する決定手順。
 - [互換性と複数バージョン対応](compatibility.md) - 後方互換、前方互換、overlayと複数バージョンへの移行方針。
 - [Datapack Smith仕様リファレンス](guide.md) - 対象バージョンの選択、仕様の参照順序、実装と検証の進め方。
-- [実行ハーネス](harness.md) - プロファイル解決、JAR取得、report生成、静的検査とserver検証の実行手順。
+- [実行ハーネス](harness.md) - プロファイルと移行経路の解決、JAR取得、report生成、静的検査とserver検証の実行手順。
 - [実装設計と受入条件](implementation-contract.md) - 要件、入口、状態、resource依存、運用と受入条件を決定する手順。
+- [既存データパックのバージョン移行](migration.md) - 次の正式リリースまたは指定バージョンまでの移行経路を解決し、既存packを更新・検証する手順。
 - [読み込み・実行失敗の診断](troubleshooting.md) - load、実行、移行の症状から原因と確認方法を特定する手順。
 - [対象バージョンでの生成と検証](validation.md) - 対象バージョンの公式JARからcommand tree、registry、vanilla JSONを検証する方法。
 

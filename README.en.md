@@ -56,7 +56,11 @@ Releases use the `YYYY.MM.N` CalVer scheme. `N` is the release sequence within a
 
 > Build a Java Edition 1.21.5 data pack that records a score for each participant. Use the `event` namespace and complete static validation.
 
+> Migrate this data pack to the next official release and run static validation.
+
 > Migrate this data pack from 1.20.4 to 1.20.5 and replace item NBT with data components.
+
+See the [migration guide (Japanese)](skills/datapack-smith/docs/migration.md) for the workflow and `migration-path` command.
 
 > Determine whether this feature can support both 1.21.11 and 26.1, then separate the shared and release-specific parts.
 

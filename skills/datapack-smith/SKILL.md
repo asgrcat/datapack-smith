@@ -1,6 +1,6 @@
 ---
 name: datapack-smith
-description: Design, generate, fix, migrate, investigate, and validate Minecraft Java Edition data packs for an exact official release or bundled development version. Use for .mcfunction, pack.mcmeta, advancements, predicates, loot tables, recipes, item components, world generation, multi-version support, and compatibility checks. Not for Bedrock Edition or mod-specific implementations.
+description: Design, generate, fix, investigate, and validate Minecraft Java Edition data packs for an exact official release or bundled development version. Use to migrate an existing pack to the next release or a specified newer version, or work on .mcfunction, pack.mcmeta, advancements, predicates, loot tables, recipes, item components, world generation, and multi-version support. Not for Bedrock Edition or mod-specific implementations.
 ---
 
 # Datapack Smith
@@ -14,6 +14,8 @@ The bundled specification references are written in Japanese. Start with the [OK
 The directory containing this `SKILL.md` is `<harness-root>`. It is separate from the user's repository root. Invoke the CLI as `python3 <harness-root>/tools/datapack_harness.py ...`. Do not assume the distribution repository's parent directory or an editor-specific installation path.
 
 ## Workflow
+
+For a migration request, first read the [migration playbook](docs/migration.md). An existing `datapack-project.json` describes the current pack until the destination is resolved. Use the migration path to identify every affected version boundary, then apply the normal implementation and validation workflow to the destination.
 
 1. Inspect the user's repository instructions and existing data packs.
 2. If `datapack-project.json` exists, treat it as authoritative. Otherwise, derive values from existing files and the request, and use the [configuration template](templates/datapack-project.json) when generating or modifying a pack. `pack_format` alone cannot uniquely identify the game version. Ask if the target version is unknown. For a new pack, choose a namespace and output path that do not conflict with existing resources. If no validation level is specified, explicitly propose `static`. For investigation-only requests, do not create configuration files or packs.

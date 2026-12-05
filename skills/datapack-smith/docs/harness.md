@@ -1,7 +1,7 @@
 ---
 type: "Playbook"
 title: "実行ハーネス"
-description: "プロファイル解決、JAR取得、report生成、静的検査とserver検証の実行手順。"
+description: "プロファイルと移行経路の解決、JAR取得、report生成、静的検査とserver検証の実行手順。"
 tags: ["minecraft-java", "harness"]
 sources: [{"resource": "/sources.md", "title": "資料と検証方針", "id": "source-d11281c5d9"}]
 ---
@@ -78,6 +78,17 @@ JSON出力:
 versionは完全一致です。[`snapshots/catalog.md`](snapshots/catalog.md)にないsnapshot／pre-release／release candidate、Bedrock Edition、近似semverを受け付けません。収録済みpre-release／release candidateはMojang version manifestの`type: snapshot`として取得します。
 
 `rule_history` は変更理由を追跡するための参考情報です。過去バージョンの禁止規則を対象バージョンへ累積適用しません。`json_parameter_history`はバージョン別プロファイルの差分を時系列で提示しますが、対象バージョンで使用可能なcommand、registry、vanilla resourceは自然言語だけで合成せず、対象バージョンのreport/dataで決定します。
+
+### 移行経路
+
+```bash
+python3 "$DATAPACK_SMITH_ROOT/tools/datapack_harness.py" migration-path 1.20.4
+python3 "$DATAPACK_SMITH_ROOT/tools/datapack_harness.py" migration-path 1.20.4 1.21
+```
+
+移行先を省略すると、次の収録済み正式リリースを選びます。開発バージョンを含む経路では両端のゲームIDを指定します。指定できるのは `inherits` を順方向にたどれる移行先です。
+
+JSONの `steps` は各バージョン境界について、移行先のプロファイル（skill rootからの相対path）、format・ディレクトリ形式の前後、互換性分類、主要9 familyのJSON差分を順に示します。コマンドは経路を出力するだけです。packの修正と検証は[バージョン移行手順](migration.md)に従います。
 
 ## 3. 公式server JAR
 

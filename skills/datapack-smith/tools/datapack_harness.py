@@ -506,6 +506,60 @@ def resolved_profile_payload(
     }
 
 
+def migration_path_payload(
+    from_version: str,
+    to_version: str | None,
+    profiles: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    if from_version not in profiles:
+        raise HarnessError(f"unsupported version profile: {from_version}")
+    if to_version is None:
+        if profiles[from_version].get("channel", "release") != "release":
+            raise HarnessError("a development source requires an explicit target version")
+        successors = sorted(
+            version
+            for version, profile in profiles.items()
+            if profile["inherits"] == from_version
+            and profile.get("channel", "release") == "release"
+        )
+        if not successors:
+            raise HarnessError(f"no bundled next official release after {from_version}")
+        if len(successors) > 1:
+            raise HarnessError(
+                f"multiple official successors for {from_version}: "
+                f"{', '.join(successors)}; specify a target version"
+            )
+        to_version = successors[0]
+
+    chain = resolve_chain(to_version, profiles)
+    ancestor_versions = [profile["version"] for profile in chain[:-1]]
+    if from_version not in ancestor_versions:
+        raise HarnessError(f"no forward migration path from {from_version} to {to_version}")
+    path = chain[ancestor_versions.index(from_version) :]
+    steps = []
+    for source, target in zip(path, path[1:]):
+        reference = Path(target["_path"])
+        steps.append(
+            {
+                "from_version": source["version"],
+                "to_version": target["version"],
+                "profile": reference.relative_to(REPOSITORY_ROOT).as_posix(),
+                "data_pack_format": {
+                    "from": source["data_pack_format"],
+                    "to": target["data_pack_format"],
+                },
+                "directory_schema": {
+                    "from": source["directory_schema"],
+                    "to": target["directory_schema"],
+                },
+                "compatibility": target["compatibility"],
+                "compatibility_tags": target.get("compatibility_tags", []),
+                "json_parameter_changes": dict(extract_json_parameter_changes(reference)),
+            }
+        )
+    return {"from_version": from_version, "to_version": to_version, "steps": steps}
+
+
 def fetch_json(url: str) -> dict[str, Any]:
     request = urllib.request.Request(
         url,
@@ -2049,6 +2103,14 @@ def build_parser() -> argparse.ArgumentParser:
     resolve = subparsers.add_parser("resolve", help="resolve one version profile")
     resolve.add_argument("version")
 
+    migration_path = subparsers.add_parser(
+        "migration-path", help="list forward migration steps between exact versions"
+    )
+    migration_path.add_argument("version", metavar="from_version")
+    migration_path.add_argument(
+        "to_version", nargs="?", help="defaults to the next official release"
+    )
+
     fetch = subparsers.add_parser("fetch", help="download and SHA-1 verify server JAR")
     fetch.add_argument("version")
     fetch.add_argument("--cache-dir", type=Path, default=Path(".cache/minecraft"))
@@ -2162,6 +2224,10 @@ def main(argv: list[str] | None = None) -> int:
                         )
                     )
             return status
+        if args.command == "migration-path":
+            payload = migration_path_payload(args.version, args.to_version, profiles)
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+            return 0
         if args.version not in profiles:
             raise HarnessError(f"unsupported version profile: {args.version}")
 

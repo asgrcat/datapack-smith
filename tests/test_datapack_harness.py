@@ -47,6 +47,68 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(25, HARNESS.required_java_major("26.3", profiles))
         self.assertEqual(25, HARNESS.required_java_major("26.3-rc-3", profiles))
 
+    def test_migration_path_covers_every_bundled_forward_step(self) -> None:
+        profiles = HARNESS.load_profiles()
+        for version, profile in profiles.items():
+            parent = profile["inherits"]
+            if parent is None:
+                continue
+            with self.subTest(source=parent, target=version):
+                target = version if profile.get("channel") == "snapshot" else None
+                route = HARNESS.migration_path_payload(parent, target, profiles)
+                self.assertEqual(version, route["to_version"])
+                (step,) = route["steps"]
+                self.assertEqual(parent, step["from_version"])
+                self.assertEqual(version, step["to_version"])
+                self.assertTrue((SKILL / step["profile"]).is_file())
+                self.assertEqual(
+                    {
+                        "from": profiles[parent]["data_pack_format"],
+                        "to": profile["data_pack_format"],
+                    },
+                    step["data_pack_format"],
+                )
+                self.assertEqual(
+                    set(HARNESS.JSON_PARAMETER_FAMILIES),
+                    set(step["json_parameter_changes"]),
+                )
+
+    def test_migration_path_cli_keeps_every_boundary_and_directory_change(self) -> None:
+        with contextlib.redirect_stdout(io.StringIO()) as stdout:
+            status = HARNESS.main(["migration-path", "1.20.4", "1.21"])
+        self.assertEqual(0, status)
+        route = json.loads(stdout.getvalue())
+        self.assertEqual("1.20.4", route["from_version"])
+        self.assertEqual("1.21", route["to_version"])
+        self.assertEqual(
+            ["1.20.5", "1.20.6", "1.21"],
+            [step["to_version"] for step in route["steps"]],
+        )
+        self.assertEqual(
+            {"from": "plural", "to": "singular"},
+            route["steps"][-1]["directory_schema"],
+        )
+
+    def test_migration_path_rejects_unknown_or_non_forward_destinations(self) -> None:
+        profiles = HARNESS.load_profiles()
+        latest_release = next(
+            version
+            for version in reversed(HARNESS.ordered_versions(profiles))
+            if profiles[version].get("channel", "release") == "release"
+        )
+        cases = (
+            (latest_release, None, "no bundled next official release"),
+            ("26.3", "1.26.3", "unsupported version profile"),
+            ("26.3-rc-3", None, "requires an explicit target version"),
+            ("26.3-rc-3", "26.3", "no forward migration path"),
+            ("1.21", "1.20.4", "no forward migration path"),
+            ("1.21", "1.21", "no forward migration path"),
+        )
+        for source, target, message in cases:
+            with self.subTest(source=source, target=target):
+                with self.assertRaisesRegex(HARNESS.HarnessError, message):
+                    HARNESS.migration_path_payload(source, target, profiles)
+
     def test_graph_rejects_missing_parents_cycles_and_multiple_roots(self) -> None:
         for mutation in ("missing", "cycle", "root"):
             with self.subTest(mutation=mutation):
