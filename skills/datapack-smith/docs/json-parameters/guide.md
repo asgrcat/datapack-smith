@@ -177,6 +177,7 @@ patchリリースを含む全正式リリースの履歴は各versionページ�
 | [`26.4-pre-1`](../snapshots/26.4-pre-1.md) | 128.1 | tooltip_displayのsplit_lines、upscale補間順、Dispenserとloot groupの修正 |
 | [`26.4-pre-2`](../snapshots/26.4-pre-2.md) | 128.2 | 壁形状tag、jigsawの候補配置、block state providerの修正 |
 | [`26.4-pre-3`](../snapshots/26.4-pre-3.md) | 128.2 | JSON書式を継承。Dispenserの面判定、jigsawのpool参照とSulfur Cubeの位置依存効果を修正 |
+| [`26.4-rc-1`](../snapshots/26.4-rc-1.md) | 129.0 | shoot_projectileのuncertaintyとpowerは0〜128。Straw Bedの破壊音を修正 |
 
 ## 対象バージョンの機械カタログ
 

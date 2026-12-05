@@ -2,6 +2,12 @@
 
 このファイルは、スキルと付属ハーネスの利用者へ影響する変更を記録します。
 
+## 2026.12.2
+
+- Java Edition `26.4-rc-1`プロファイルを追加（data pack format 129.0、Pre-Release 3を継承）
+- `shoot_projectile`の`uncertainty`・`power`の値域とStraw Bedの破壊音の差分を収録
+- OKF索引と開発バージョンの検査を更新
+
 ## 2026.12.1
 
 - Java Edition `26.4-pre-3`プロファイルを追加（data pack format 128.2、Pre-Release 2を継承）

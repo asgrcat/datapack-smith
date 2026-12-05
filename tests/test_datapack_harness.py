@@ -31,9 +31,9 @@ class ProfileTests(unittest.TestCase):
         profiles = HARNESS.load_profiles()
         self.assertEqual([], HARNESS.validate_all_profiles(profiles))
         order = HARNESS.ordered_versions(profiles)
-        self.assertEqual(80, len(order))
+        self.assertEqual(81, len(order))
         self.assertEqual("1.13", order[0])
-        self.assertEqual(["26.4-pre-2", "26.4-pre-3"], order[-2:])
+        self.assertEqual(["26.4-pre-3", "26.4-rc-1"], order[-2:])
 
     def test_release_chain_excludes_development_history(self) -> None:
         profiles = HARNESS.load_profiles()
@@ -344,6 +344,8 @@ class PackValidationTests(unittest.TestCase):
             ("26.4-pre-2", [128, 2], True),
             ("26.4-pre-3", [128, 2], True),
             ("26.4-pre-3", [128, 3], False),
+            ("26.4-rc-1", [128, 2], False),
+            ("26.4-rc-1", [129, 0], True),
         )
         for version, pack_format, accepted in cases:
             with self.subTest(version=version, pack_format=pack_format), tempfile.TemporaryDirectory() as temporary:

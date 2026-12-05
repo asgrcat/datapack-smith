@@ -33,6 +33,7 @@
 - [Java Edition 26.4 Pre-Release 1](26.4-pre-1.md) - Java Edition 26.4-pre-1のformat 128.1、tooltipのsplit_lines、upscaleの軸順とコマンド・loot・Dispenserの修正差分。
 - [Java Edition 26.4 Pre-Release 2](26.4-pre-2.md) - Java Edition 26.4-pre-2のformat 128.2、壁の形状を制御するblock tag、jigsawとblock state providerの修正。
 - [Java Edition 26.4 Pre-Release 3](26.4-pre-3.md) - Java Edition 26.4-pre-3のformat 128.2、Dispenserの面判定、jigsawのpool参照、Sulfur Cubeの位置依存効果と構造NBTのDataVersion差分。
+- [Java Edition 26.4 Release Candidate 1](26.4-rc-1.md) - Java Edition 26.4-rc-1のformat 129.0、shoot_projectileのuncertainty・powerの値域、Straw Bedの破壊音と構造NBTの差分。
 
 ## Playbook
 
