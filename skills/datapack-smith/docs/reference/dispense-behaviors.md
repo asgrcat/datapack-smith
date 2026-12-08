@@ -3,7 +3,7 @@ type: "Reference"
 title: "Dispenserのデータ駆動behavior"
 description: "26.4 Snapshot 9で追加されたdispense_behaviorの書式・動作順序と、26.4 Release Candidate 1までの変更。"
 tags: ["minecraft-java", "dispense-behavior", "item-components", "26.4-snapshot-9", "26.4-pre-1", "26.4-rc-1"]
-sources: [{"id": "snapshot-9", "resource": "/snapshots/26.4-snapshot-9.md", "title": "Java Edition 26.4 Snapshot 9"}, {"id": "pre-1", "resource": "/snapshots/26.4-pre-1.md", "title": "Java Edition 26.4 Pre-Release 1"}, {"id": "pre-3", "resource": "/snapshots/26.4-pre-3.md", "title": "Java Edition 26.4 Pre-Release 3"}, {"id": "rc-1", "resource": "/snapshots/26.4-rc-1.md", "title": "Java Edition 26.4 Release Candidate 1"}]
+sources: [{"id": "snapshot-9", "resource": "/snapshots/26.4-snapshot-9.md", "title": "Java Edition 26.4 Snapshot 9"}, {"id": "pre-1", "resource": "/snapshots/26.4-pre-1.md", "title": "Java Edition 26.4 Pre-Release 1"}, {"id": "pre-3", "resource": "/snapshots/26.4-pre-3.md", "title": "Java Edition 26.4 Pre-Release 3"}, {"id": "rc-1", "resource": "/snapshots/26.4-rc-1.md", "title": "Java Edition 26.4 Release Candidate 1"}, {"id": "rc-2", "resource": "/snapshots/26.4-rc-2.md", "title": "Java Edition 26.4 Release Candidate 2"}]
 ---
 
 # Dispenserのデータ駆動behavior
@@ -78,13 +78,13 @@ vanilla itemのdefault componentは通常の処理を参照します。JAR実装
 |---|---|---|
 | `offset` | 必須、double 3個のvector | Dispenser中心からの射出原点offset |
 | `scale` | 必須、double | offset位置からDispenserの向きへさらにずらす距離 |
-| `uncertainty` | 必須、float。RC 1では0〜128 | 射出の不正確さ |
-| `power` | 必須、float。RC 1では0〜128 | 射出速度 |
+| `uncertainty` | 必須、float。RC 1〜2では0〜128 | 射出の不正確さ |
+| `power` | 必須、float。RC 1〜2では0〜128 | 射出速度 |
 | `sound` | 任意、object | 省略時は`minecraft:block.dispenser.launch`、volume 1.0、pitch 1.2 |
 | `sound.sound` | sound objectを置く場合は必須、sound event | 射出音 |
 | `sound.volume`／`sound.pitch` | sound objectを置く場合は両方必須、float provider | 音量とpitch |
 
-`26.4-rc-1`（format 129.0）では`uncertainty`と`power`がそれぞれ両端を含む0〜128で、範囲外はcodecが拒否します。Snapshot 9からPre-Release 3までのprofileでは0以上を要求します。registryのlist、item componentのinline listの両方に対象バージョンの値域を使います。[^rc-1]
+`26.4-rc-1`と`26.4-rc-2`（format 129.0）では`uncertainty`と`power`がそれぞれ両端を含む0〜128で、範囲外はcodecが拒否します。Snapshot 9からPre-Release 3までのprofileでは0以上を要求します。registryのlist、item componentのinline listの両方に対象バージョンの値域を使います。[^rc-1][^rc-2]
 
 音のproviderは`FloatProviders.CODEC`で、context依存の`context_float_provider`とは別codecです。vanilla Fire Chargeのpitchは`minecraft:trapezoid`を使用します。音object内のfieldまで省略できるとは判断しません。
 
@@ -131,3 +131,5 @@ registry・vanilla JSON・default component、順序と停止の処理、project
 [^pre-3]: [Java Edition 26.4 Pre-Release 3の公式資料・JAR照合](../snapshots/26.4-pre-3.md)
 
 [^rc-1]: [Java Edition 26.4 Release Candidate 1の公式資料・JAR照合](../snapshots/26.4-rc-1.md)
+
+[^rc-2]: [Java Edition 26.4 Release Candidate 2の公式資料・JAR照合](../snapshots/26.4-rc-2.md)
