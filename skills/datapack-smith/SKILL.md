@@ -32,8 +32,7 @@ For a bug-finding or review request, use the [data pack review playbook](docs/bu
 ## Resolving the version
 
 - Treat `1.20` and `1.20.1`, and `26.1` and `26.1.1`, as distinct official releases.
-- Treat `26.4-snapshot-1` as a development branch inheriting from official 26.3, `26.4-snapshot-2` from Snapshot 1, `26.4-snapshot-3` from Snapshot 2, `26.4-snapshot-4` from Snapshot 3, `26.4-snapshot-5` from Snapshot 4, `26.4-snapshot-6` from Snapshot 5, `26.4-snapshot-7` from Snapshot 6, `26.4-snapshot-8` from Snapshot 7, `26.4-snapshot-9` from Snapshot 8, `26.4-snapshot-10` from Snapshot 9, `26.4-pre-1` from Snapshot 10, `26.4-pre-2` from Pre-Release 1, `26.4-pre-3` from Pre-Release 2, `26.4-rc-1` from Pre-Release 3, and `26.4-rc-2` from Release Candidate 1. Resolve official `26.4` separately on the release chain from `26.3`.
-- Treat `26.3`, `26.3-snapshot-1`, `26.3-snapshot-10`, `26.3-pre-1`, `26.3-pre-2`, `26.3-pre-3`, `26.3-rc-1`, `26.3-rc-2`, and `26.3-rc-3` as distinct IDs. Do not invent shortened development version names.
+- Use the exact launcher ID. For snapshots, pre-releases, and release candidates, check the ID and its parent profile in the [development catalog](docs/snapshots/catalog.md).
 - Equal `pack_format` values do not imply equal commands, NBT, registries, JSON fields, or directory names.
 - Apply the target profile's `data_pack_format`, `directory_schema`, and `AI 生成規則` (“AI generation rules”) section.
 - Read inherited rules as change history; do not cumulatively apply inherited prohibitions to the target version.
