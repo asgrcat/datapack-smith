@@ -2,6 +2,12 @@
 
 このファイルは、スキルと付属ハーネスの利用者へ影響する変更を記録します。
 
+## 2026.12.6
+
+- Minecraft Java Edition `26.4`（Deep Freeze）の正式プロファイルを追加（data pack format 129.0、Java 25）
+- 26.3からの移行表に、コマンド・loot context、Dispenser、fluid、worldgenの確定差分を収録
+- 公式JARでRC 2との一致を確認し、正式リリースの索引と移行経路の検査を更新
+
 ## 2026.12.5
 
 - Java Edition `26.4-rc-2`プロファイルを追加（data pack format 129.0、Release Candidate 1を継承）

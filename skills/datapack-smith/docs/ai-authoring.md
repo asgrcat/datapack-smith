@@ -195,6 +195,10 @@ resource locationはどちらも `example:init` ですが、物理pathが異な�
 
 開発バージョン向け生成では、隔離した実験world、対象JARのreport、対象formatへ固定したmetadataを必須にし、正式リリース互換とは報告しません。
 
+### 26.4正式リリース
+
+対象が`26.4`なら[正式プロファイル](versions/26.4.md)と[26.3からの移行差分](reference/26.4-migration.md)を読みます。生成と検証には正式26.4のJava 25用server JARとformat 129.0を使用します。開発IDは明示されたときにそのprofileを使います。
+
 ## 複数バージョン
 
 1. 最古バージョンの機能集合を基底にする

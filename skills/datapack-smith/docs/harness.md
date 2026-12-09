@@ -251,7 +251,8 @@ release前には、EULAへ同意できる隔離環境でバージョンごとに
 | 1.20.5 | 21 | item component |
 | 1.21.9 | 21 | minor pack format metadata |
 | 26.2 | 25 | entity predicateのcomponent-map境界 |
-| 26.3 | 25 | 最新正式リリース |
+| 26.3 | 25 | context依存number providerの整数／float分割 |
+| 26.4 | 25 | 最新正式リリース、format 129.0とcommand reportのargument |
 | 26.3-rc-3 | 25 | 収録済み開発履歴 |
 
 各バージョンで `--expect-log` を指定し、成功logを保存します。実行していないバージョンについて「server-test互換性確認済み」と記録しません。

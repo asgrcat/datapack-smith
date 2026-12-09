@@ -211,6 +211,7 @@ entity tag は resource location ではなく文字列で、保存 NBT の `Tags
 | 26.1 | `/time` が world clock/timeline 対応へ変更 |
 | 26.2 | `/unpublish`、team/waypoint の色名を lowercase snake_case のみに制限 |
 | 26.3 | `/compute`、`/posteffect`、slot source、`/item fill`・`override`、`execute if slots`、`/publish`のgamemode削除 |
+| 26.4 | `effect`の効果tag、2D local座標、`fillbiome`のblock精度、loot系引数のcontext検証。詳細は[26.4確定プロファイル](versions/26.4.md#コマンド) |
 
 ### 26.3開発バージョン
 

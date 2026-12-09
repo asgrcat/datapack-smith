@@ -32,20 +32,20 @@ class ProfileTests(unittest.TestCase):
         profiles = HARNESS.load_profiles()
         self.assertEqual([], HARNESS.validate_all_profiles(profiles))
         order = HARNESS.ordered_versions(profiles)
-        self.assertEqual(82, len(order))
+        self.assertEqual(83, len(order))
         self.assertEqual("1.13", order[0])
-        self.assertEqual(["26.4-rc-1", "26.4-rc-2"], order[-2:])
+        self.assertEqual(["26.4-rc-1", "26.4-rc-2", "26.4"], order[-3:])
 
     def test_release_chain_excludes_development_history(self) -> None:
         profiles = HARNESS.load_profiles()
-        payload = HARNESS.resolved_profile_payload("26.3", profiles)
-        chain = HARNESS.resolve_chain("26.3", profiles)
-        self.assertEqual(51, len(chain))
-        self.assertEqual(["26.2", "26.3"], [p["version"] for p in chain[-2:]])
+        payload = HARNESS.resolved_profile_payload("26.4", profiles)
+        chain = HARNESS.resolve_chain("26.4", profiles)
+        self.assertEqual(52, len(chain))
+        self.assertEqual(["26.3", "26.4"], [p["version"] for p in chain[-2:]])
         self.assertTrue(all(p.get("channel", "release") == "release" for p in chain))
         self.assertEqual("release", payload["profile"]["channel"])
-        self.assertEqual("121.0", payload["profile"]["data_pack_format"])
-        self.assertEqual(25, HARNESS.required_java_major("26.3", profiles))
+        self.assertEqual("129.0", payload["profile"]["data_pack_format"])
+        self.assertEqual(25, HARNESS.required_java_major("26.4", profiles))
         self.assertEqual(25, HARNESS.required_java_major("26.3-rc-3", profiles))
 
     def test_migration_path_covers_every_bundled_forward_step(self) -> None:
@@ -102,6 +102,7 @@ class ProfileTests(unittest.TestCase):
             ("26.3", "1.26.3", "unsupported version profile"),
             ("26.3-rc-3", None, "requires an explicit target version"),
             ("26.3-rc-3", "26.3", "no forward migration path"),
+            ("26.4-rc-2", "26.4", "no forward migration path"),
             ("1.21", "1.20.4", "no forward migration path"),
             ("1.21", "1.21", "no forward migration path"),
         )
@@ -299,7 +300,7 @@ class ProfileTests(unittest.TestCase):
 
     def test_release_candidate_aliases_and_unbundled_ids_are_rejected(self) -> None:
         profiles = HARNESS.load_profiles()
-        for version in ("26.4", "26.3-rc1", "26.3-rc2", "26.3-rc3", "26.3-rc-0", "26.3-rc-01", "26.3-rc-4"):
+        for version in ("26.4-rc2", "26.3-rc1", "26.3-rc2", "26.3-rc3", "26.3-rc-0", "26.3-rc-01", "26.3-rc-4"):
             with self.subTest(version=version):
                 with self.assertRaises(HARNESS.HarnessError):
                     HARNESS.resolve_chain(version, profiles)
@@ -411,6 +412,8 @@ class PackValidationTests(unittest.TestCase):
             ("26.4-rc-1", [129, 0], True),
             ("26.4-rc-2", [129, 0], True),
             ("26.4-rc-2", [129, 1], False),
+            ("26.4", [129, 0], True),
+            ("26.4", [121, 0], False),
         )
         for version, pack_format, accepted in cases:
             with self.subTest(version=version, pack_format=pack_format), tempfile.TemporaryDirectory() as temporary:

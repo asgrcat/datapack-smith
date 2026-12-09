@@ -244,7 +244,7 @@ class DocumentationTests(unittest.TestCase):
             for profile in (DOCS / "versions").glob("*.md")
             if profile.name not in {"catalog.md", "index.md", "log.md"}
         }
-        self.assertEqual(51, len(release_profiles))
+        self.assertEqual(52, len(release_profiles))
         self.assertEqual(release_profiles, set(versions))
 
     def test_event_json_parameter_table_has_valid_unique_rows(self) -> None:

@@ -1,5 +1,10 @@
 # Knowledge更新履歴
 
+## 2026-12-09
+
+- **追加**: [正式26.4](versions/26.4.md)（format 129.0）と[26.3からの移行](reference/26.4-migration.md)を収録。正式系列の継承を26.3からつなげ、開発IDは履歴として維持。
+- **検証**: 26.3とRC 2の公式server JARを比較し、RC 2の生成物10,466ファイルと一致することを確認。構造NBT 1,511件のDataVersion更新（5135 → 5136）、射出codecの値域とMinecraft Wikiを照合。
+
 ## 2026-12-08
 
 - **追加**: [26.4 Release Candidate 2](snapshots/26.4-rc-2.md)（format 129.0）を収録。block破壊速度の修正と、RC 1のコマンド・JSON仕様の継承を記録。

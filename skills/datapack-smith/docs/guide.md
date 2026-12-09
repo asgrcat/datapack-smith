@@ -8,9 +8,9 @@ sources: [{"resource": "/sources.md", "title": "資料と検証方針", "id": "s
 
 # Datapack Smith仕様リファレンス
 
-このディレクトリは、データパックが正式導入された Java Edition 1.13 から 26.3 までの正式リリースと、26.3 Snapshot 1〜10／Pre-Release 1〜3／Release Candidate 1〜3、26.4 Snapshot 1〜10／Pre-Release 1〜3／Release Candidate 1〜2を対象にした実装用の仕様索引です。開発バージョンは収録済みlauncher IDへ完全一致する場合だけ扱い、正式リリースとは分離します。Bedrock Edition、Mod ローダー固有仕様、リソースパックだけの仕様は対象外です。
+このディレクトリは、データパックが正式導入された Java Edition 1.13 から 26.4 までの正式リリースと、26.3 Snapshot 1〜10／Pre-Release 1〜3／Release Candidate 1〜3、26.4 Snapshot 1〜10／Pre-Release 1〜3／Release Candidate 1〜2を対象にした実装用の仕様索引です。開発バージョンは収録済みlauncher IDへ完全一致する場合だけ扱い、正式リリースとは分離します。Bedrock Edition、Mod ローダー固有仕様、リソースパックだけの仕様は対象外です。
 
-正式26.3の入口は [`versions/26.3.md`](versions/26.3.md) → [`reference/26.3-migration.md`](reference/26.3-migration.md) です。開発バージョンは明示指定時だけ参照します。最新収録開発バージョンは [`26.4-rc-2`](snapshots/26.4-rc-2.md) です。
+最新の正式リリースは [`26.4`](versions/26.4.md) です。[26.3からの移行](reference/26.4-migration.md)と[26.3の確定仕様](reference/26.3-migration.md)を対象に応じて使います。開発バージョンは明示指定時だけ参照します。最新収録開発バージョンは [`26.4-rc-2`](snapshots/26.4-rc-2.md) です。
 この`docs`は[OKF v0.2 knowledge bundle](okf.md)です。[index.md](index.md)から、各conceptの`title`・`description`・`tags`を使って参照先を選びます。正式／開発の発見には[正式索引](versions/index.md)と[開発索引](snapshots/index.md)、詳細には[書式索引](reference/index.md)と[JSON family索引](json-parameters/index.md)を使います。
 
 ## 最短の使い方
@@ -139,6 +139,7 @@ project設定、公式JARの任意取得、report生成、pack静的検査、ser
 | 26.1 | 101.1 | 年ベースのゲームバージョン番号、world clock、trade/variant のデータ駆動化 |
 | 26.2 | 107.1 | entity predicate の component-map 化と厳格化 |
 | 26.3 | 121.0 | context依存integer／float provider、compute、brewing、参照統一、worldgen再編 |
+| 26.4 | 129.0 | Dispenserのデータ駆動化、context検証、fluid state、Ice Cavesとworldgenの変更 |
 | 26.3-snapshot-1〜26.3-rc-3（履歴） | 108.0〜121.0 | slot source、worldgen再編、brewing、loot/predicate参照統一、block state／map／animation変更、block transformer registry化、computeコマンド、number providerの整数／float分割、structure tag改名（開発中） |
 
 ## 完全性の意味

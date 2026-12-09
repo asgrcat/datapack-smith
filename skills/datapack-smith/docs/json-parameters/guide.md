@@ -8,7 +8,7 @@ sources: [{"resource": "/sources.md", "title": "資料と検証方針", "id": "s
 
 # データ駆動JSONパラメータ索引
 
-26.4開発バージョンを明示指定する場合は対象に応じて[Snapshot 1](../snapshots/26.4-snapshot-1.md)、[Snapshot 2](../snapshots/26.4-snapshot-2.md)、[Snapshot 3](../snapshots/26.4-snapshot-3.md)、[Snapshot 4](../snapshots/26.4-snapshot-4.md)、[Snapshot 5](../snapshots/26.4-snapshot-5.md)の差分を追加適用します。正式26.3の仕様とは区別します。
+正式26.4は[26.4の確定仕様と移行表](../reference/26.4-migration.md)を参照します。開発バージョンを明示指定する場合は、[開発バージョン境界](#264開発バージョン境界)から対象IDを選びます。
 
 この索引は、主要なデータ駆動JSONを「何のための値か」から選び、対象の正式リリースで有効な形へ絞るための入口です。フィールド名だけでなく、表示・保存・ゲーム判定のどれを変えるか、データパックで新しい挙動を追加できる範囲、バージョン境界を扱います。
 
@@ -103,6 +103,7 @@ JSONは「Minecraftのあらゆる物を自由に定義できる設定ファイ�
 | [26.1.2](../versions/26.1.2.md) | 26.1形 | 26.1形 | 継承 | 26.1形 |
 | [26.2](../versions/26.2.md) | component type追加 | worldgen追加・rename | predicate互換性変更 | predicate互換性変更 |
 | [26.3](../versions/26.3.md) | fuel・pot・sign・animationを再編 | feature／carver・noise・spawnを再編 | 数値provider整数／float分割 | 26.2を基底にJAR照合 |
+| [26.4](../versions/26.4.md) | dispense_behavior・split_lines | Ice Caves・upscale・fluid state | Coldの位置依存効果・context検証 | 26.3／RC 2とJAR照合 |
 
 ### event・条件・生成resource
 
@@ -132,6 +133,7 @@ patchリリースを含む全正式リリースの履歴は各versionページ�
 | [26.1](../versions/26.1.md) | condition・clock・food追加 | reward参照差分 | trade/additional cost差分 | result統一 | enchant function差分 |
 | [26.2](../versions/26.2.md) | entity component-map化 | entity condition非互換 | entity condition非互換 | 26.1形 | entity condition非互換 |
 | [26.3](../versions/26.3.md) | type・condition・参照統一 | root背景・trigger条件変更 | provider・modifier型変更 | brewing・cookingtime必須 | type・condition・数値型変更 |
+| [26.4](../versions/26.4.md) | context検証・equipment.saddle | trigger context、Ice Ballの討伐 | 再帰と必須contextの検証 | 新建材とFreezingのbrewing | command_modifierと射出値域 |
 
 この表の`継承`はpack formatが同じという意味ではありません。familyに直接のparameter変更が記録されていない場合でも、folder、text component、predicate、resource IDなど周辺codecが変わることがあります。
 

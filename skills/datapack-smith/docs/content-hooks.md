@@ -93,6 +93,7 @@ patch/hotfixだけのバージョンは省略し、gameplay追加の大きい正
 | [1.21.11](versions/1.21.11.md) | Nautilus、Zombie Nautilus、Camel Husk、Parched、Spear | 水中mount、騎乗combat、dash course、variant encounter、速度依存weapon challenge |
 | [26.1](versions/26.1.md) | Golden Dandelion、baby model/sound variant、trade data化 | 成長停止collection、baby sanctuary、sound variant図鑑、custom trade progression |
 | [26.2](versions/26.2.md) | Sulfur Cube、Sulfur Cave、Cinnabar/Sulfur、Geyser、Potent Sulfur | 吸収item別能力、浮力/爆発puzzle、geyser移動、custom archetype |
+| [26.4](versions/26.4.md) | Ice Caves、Frostbite、Freezing、Cold Sulfur Cube、Dispenser behavior | 氷洞窟の探索、凍結と装備の判定、水源の状態変化、射出や配置の制御 |
 
 ## 活用例
 
