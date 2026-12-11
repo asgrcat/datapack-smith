@@ -20,7 +20,7 @@ sources: [{"resource": "/sources.md", "title": "資料と検証方針", "id": "s
 
 front matterの機械可読schemaは [`profile.schema.json`](profile.schema.json) です。`compatibility` は基本クラス、`compatibility_tags` は追加の移行理由を表します。`tools/datapack_harness.py profiles` で全バージョンのschema、継承、共通見出しを検査できます。
 
-26.3／26.4の開発バージョンは正式リリース表へ混ぜず、[`../snapshots/catalog.md`](../snapshots/catalog.md) に分離しています。
+開発バージョンは正式リリース表へ混ぜず、[`../snapshots/catalog.md`](../snapshots/catalog.md) に分離しています。
 
 | Java Edition | 公開日 | data pack format | folder | 互換性 |
 |---|---:|---:|---|---|

@@ -8,11 +8,17 @@ sources: [{"id": "source-9c296fb69d", "resource": "https://piston-meta.mojang.co
 
 # 開発バージョン索引
 
-正式リリース向け生成は[26.3](../versions/26.3.md)または[26.4](../versions/26.4.md)の該当プロファイルを使います。26.4の最新収録開発バージョンは [`26.4-rc-2`](26.4-rc-2.md) です。明示指定されたlauncher IDを下表から選びます。26.3開発バージョンは再現・移行用の履歴として保存しています。[^source-9c296fb69d][^source-e83de81a07]
+正式リリース向け生成は[26.3](../versions/26.3.md)または[26.4](../versions/26.4.md)の該当プロファイルを使います。最新収録開発バージョンは [`26.4.1-rc-1`](26.4.1-rc-1.md) です。明示指定されたlauncher IDを下表から選びます。26.3開発バージョンは再現・移行用の履歴として保存しています。[^source-9c296fb69d][^source-e83de81a07]
 
-このディレクトリは Java Edition 26.3／26.4 のsnapshot、pre-release、release candidateを、Mojang 公式 version manifest の ID へ完全一致させて扱います。開発バージョンは仕様変更・削除や world 破損の可能性があるため、正式リリースの [`../versions/catalog.md`](../versions/catalog.md) とは分離しています。version manifestではいずれも`type: snapshot`です。
+このディレクトリは Java Editionの収録済みsnapshot、pre-release、release candidateを、Mojang 公式 version manifest の ID へ完全一致させて扱います。開発バージョンは仕様変更・削除や world 破損の可能性があるため、正式リリースの [`../versions/catalog.md`](../versions/catalog.md) とは分離しています。version manifestではいずれも`type: snapshot`です。
 
 各開発系列の最初のファイルは直前の正式リリースを、後続は直前の開発プロファイルを `inherits` し、その開発バージョンでの累積仕様を解決できます。`release_date` はこのディレクトリでは対象開発バージョンの公開日を表します。
+
+## 26.4.1 開発バージョン
+
+| launcher ID | 公開日 | data pack format | 継承元 |
+|---|---:|---:|---|
+| [`26.4.1-rc-1`](26.4.1-rc-1.md) | 2026-12-10 | 129.0 | [26.4](../versions/26.4.md) |
 
 ## 26.4 開発バージョン
 

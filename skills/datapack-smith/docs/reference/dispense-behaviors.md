@@ -84,7 +84,7 @@ vanilla itemのdefault componentは通常の処理を参照します。JAR実装
 | `sound.sound` | sound objectを置く場合は必須、sound event | 射出音 |
 | `sound.volume`／`sound.pitch` | sound objectを置く場合は両方必須、float provider | 音量とpitch |
 
-正式`26.4`と`26.4-rc-1`／`26.4-rc-2`（format 129.0）では`uncertainty`と`power`がそれぞれ両端を含む0〜128で、範囲外はcodecが拒否します。Snapshot 9からPre-Release 3までのprofileでは0以上を要求します。registryのlist、item componentのinline listの両方に対象バージョンの値域を使います。[^rc-1][^rc-2][^release-26-4]
+`26.4-rc-1`／`26.4-rc-2`、正式`26.4`とこの仕様を継承する開発プロファイルでは`uncertainty`と`power`がそれぞれ両端を含む0〜128で、範囲外はcodecが拒否します。Snapshot 9からPre-Release 3までのprofileでは0以上を要求します。registryのlist、item componentのinline listの両方に対象バージョンの値域を使います。[^rc-1][^rc-2][^release-26-4]
 
 音のproviderは`FloatProviders.CODEC`で、context依存の`context_float_provider`とは別codecです。vanilla Fire Chargeのpitchは`minecraft:trapezoid`を使用します。音object内のfieldまで省略できるとは判断しません。
 
