@@ -182,6 +182,7 @@ patchリリースを含む全正式リリースの履歴は各versionページ�
 | [`26.4-rc-1`](../snapshots/26.4-rc-1.md) | 129.0 | shoot_projectileのuncertaintyとpowerは0〜128。Straw Bedの破壊音を修正 |
 | [`26.4-rc-2`](../snapshots/26.4-rc-2.md) | 129.0 | RC 1のJSONを継承。block破壊速度の修正、構造NBTのDataVersionは5135 |
 | [`26.4.1-rc-1`](../snapshots/26.4.1-rc-1.md) | 129.0 | 正式26.4のJSONを継承。構造NBTのDataVersionは5137 |
+| [`26.4.1-rc-2`](../snapshots/26.4.1-rc-2.md) | 129.0 | RC 1のJSONを継承。旧チャンクの高さマップを修正し、構造NBTのDataVersionを5138に更新 |
 
 ## 対象バージョンの機械カタログ
 

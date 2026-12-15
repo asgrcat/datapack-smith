@@ -36,6 +36,7 @@
 - [Java Edition 26.4 Release Candidate 1](26.4-rc-1.md) - Java Edition 26.4-rc-1のformat 129.0、shoot_projectileのuncertainty・powerの値域、Straw Bedの破壊音と構造NBTの差分。
 - [Java Edition 26.4 Release Candidate 2](26.4-rc-2.md) - Java Edition 26.4-rc-2のformat 129.0、ブロック破壊速度の修正と構造NBTのDataVersion差分。
 - [Java Edition 26.4.1 Release Candidate 1](26.4.1-rc-1.md) - Java Edition 26.4.1-rc-1のformat 129.0、正式26.4からの継承と構造NBTのDataVersion差分。
+- [Java Edition 26.4.1 Release Candidate 2](26.4.1-rc-2.md) - Java Edition 26.4.1-rc-2のformat 129.0、旧チャンクの移行修正と構造NBTのDataVersion差分。
 
 ## Playbook
 

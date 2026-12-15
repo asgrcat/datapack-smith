@@ -10,7 +10,7 @@ sources: [{"resource": "/sources.md", "title": "資料と検証方針", "id": "s
 
 このディレクトリは、データパックが正式導入された Java Edition 1.13 から 26.4 までの正式リリースと、[開発バージョン索引](snapshots/catalog.md)に掲載した開発バージョンを対象にした実装用の仕様索引です。開発バージョンは収録済みlauncher IDへ完全一致する場合だけ扱い、正式リリースとは分離します。Bedrock Edition、Mod ローダー固有仕様、リソースパックだけの仕様は対象外です。
 
-最新の正式リリースは [`26.4`](versions/26.4.md) です。[26.3からの移行](reference/26.4-migration.md)と[26.3の確定仕様](reference/26.3-migration.md)を対象に応じて使います。開発バージョンは明示指定時だけ参照します。最新収録開発バージョンは [`26.4.1-rc-1`](snapshots/26.4.1-rc-1.md) です。
+最新の正式リリースは [`26.4`](versions/26.4.md) です。[26.3からの移行](reference/26.4-migration.md)と[26.3の確定仕様](reference/26.3-migration.md)を対象に応じて使います。開発バージョンは明示指定時だけ参照します。最新収録開発バージョンは [`26.4.1-rc-2`](snapshots/26.4.1-rc-2.md) です。
 この`docs`は[OKF v0.2 knowledge bundle](okf.md)です。[index.md](index.md)から、各conceptの`title`・`description`・`tags`を使って参照先を選びます。正式／開発の発見には[正式索引](versions/index.md)と[開発索引](snapshots/index.md)、詳細には[書式索引](reference/index.md)と[JSON family索引](json-parameters/index.md)を使います。
 
 ## 最短の使い方
