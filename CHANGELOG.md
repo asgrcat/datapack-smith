@@ -2,6 +2,12 @@
 
 このファイルは、スキルと付属ハーネスの利用者へ影響する変更を記録します。
 
+## 2026.12.11
+
+- Minecraft Java Edition `26.4.1-rc-4`の開発プロファイルを追加（RC 3を継承、data pack format 129.0、Java 25）
+- 公式JARの生成物がRC 3と一致することを検証し、Realmsのワールドリセット修正と構造NBTのDataVersion 5140を記録
+- 開発索引と、RC 4を明示指定した場合の移行経路・project設定の検査を更新
+
 ## 2026.12.10
 
 - Minecraft Java Edition `26.4.1-rc-3`の開発プロファイルを追加（RC 2を継承、data pack format 129.0、Java 25）

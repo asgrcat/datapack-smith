@@ -1,5 +1,10 @@
 # Knowledge更新履歴
 
+## 2026-12-17
+
+- **追加**: [26.4.1 Release Candidate 4](snapshots/26.4.1-rc-4.md)（format 129.0）をRC 3の後継として収録。Realmsのワールドリセット修正を記録。
+- **検証**: RC 3と生成物10,466件が一致し、構造NBT 1,511件はDataVersionのみ5139から5140へ更新されたことを確認。
+
 ## 2026-12-16
 
 - **追加**: [26.4.1 Release Candidate 3](snapshots/26.4.1-rc-3.md)（format 129.0）をRC 2の後継として収録。ソウルスピード装備時の画面表示修正を記録。
