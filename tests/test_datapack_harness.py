@@ -32,10 +32,10 @@ class ProfileTests(unittest.TestCase):
         profiles = HARNESS.load_profiles()
         self.assertEqual([], HARNESS.validate_all_profiles(profiles))
         order = HARNESS.ordered_versions(profiles)
-        self.assertEqual(85, len(order))
+        self.assertEqual(86, len(order))
         self.assertEqual("1.13", order[0])
         self.assertEqual(
-            ["26.4-rc-2", "26.4", "26.4.1-rc-1", "26.4.1-rc-2"], order[-4:]
+            ["26.4", "26.4.1-rc-1", "26.4.1-rc-2", "26.4.1-rc-3"], order[-4:]
         )
 
     def test_release_chain_excludes_development_history(self) -> None:
@@ -107,6 +107,7 @@ class ProfileTests(unittest.TestCase):
             ("26.4-rc-2", "26.4", "no forward migration path"),
             ("26.4-rc-2", "26.4.1-rc-1", "no forward migration path"),
             ("26.4.1-rc-2", "26.4.1-rc-1", "no forward migration path"),
+            ("26.4.1-rc-3", "26.4.1-rc-2", "no forward migration path"),
             ("26.4", "26.4.1", "unsupported version profile"),
             ("1.21", "1.20.4", "no forward migration path"),
             ("1.21", "1.21", "no forward migration path"),
@@ -423,6 +424,8 @@ class PackValidationTests(unittest.TestCase):
             ("26.4.1-rc-1", [129, 1], False),
             ("26.4.1-rc-2", [129, 0], True),
             ("26.4.1-rc-2", [129, 1], False),
+            ("26.4.1-rc-3", [129, 0], True),
+            ("26.4.1-rc-3", [129, 1], False),
         )
         for version, pack_format, accepted in cases:
             with self.subTest(version=version, pack_format=pack_format), tempfile.TemporaryDirectory() as temporary:
