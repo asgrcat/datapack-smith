@@ -10,9 +10,9 @@ sources: [{"resource": "/sources.md", "title": "資料と検証方針", "id": "s
 
 開発バージョンを明示指定する場合は[開発バージョン索引](../snapshots/catalog.md)で対象プロファイルと継承元を確認し、対象の差分を参照します。
 
-このディレクトリは、Java Edition 1.13から26.4までの正式リリースを対象に、データパックの配置、書式、パラメータ、参照関係を人間が追える形でまとめます。対象バージョンの差分は [`../versions/catalog.md`](../versions/catalog.md)、完全なコマンド木とregistry IDは対象バージョンの公式server JARが生成するreportを正本とします。
+このディレクトリは、Java Edition 1.13から26.4.1までの正式リリースを対象に、データパックの配置、書式、パラメータ、参照関係を人間が追える形でまとめます。対象バージョンの差分は [`../versions/catalog.md`](../versions/catalog.md)、完全なコマンド木とregistry IDは対象バージョンの公式server JARが生成するreportを正本とします。
 
-正式26.4は[確定仕様と移行表](26.4-migration.md)、正式26.3は[26.3の確定仕様](26.3-migration.md)を入口に、下記の専門ページを使います。各例は記載された対象バージョンに従います。
+正式26.4.1は[hotfixの差分と移行手順](../versions/26.4.1.md)、正式26.4は[確定仕様と移行表](26.4-migration.md)、正式26.3は[26.3の確定仕様](26.3-migration.md)を入口に、下記の専門ページを使います。各例は記載された対象バージョンに従います。
 
 正式26.4とSnapshot 9以降のDispenserは[データ駆動behavior](dispense-behaviors.md)を参照します。registry、item componentと動作順序をここで確認します。
 

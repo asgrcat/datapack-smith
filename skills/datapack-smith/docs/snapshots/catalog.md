@@ -8,7 +8,7 @@ sources: [{"id": "source-9c296fb69d", "resource": "https://piston-meta.mojang.co
 
 # 開発バージョン索引
 
-正式リリース向け生成は[26.3](../versions/26.3.md)または[26.4](../versions/26.4.md)の該当プロファイルを使います。最新収録開発バージョンは [`26.4.1-rc-4`](26.4.1-rc-4.md) です。明示指定されたlauncher IDを下表から選びます。26.3開発バージョンは再現・移行用の履歴として保存しています。[^source-9c296fb69d][^source-e83de81a07]
+正式リリース向け生成は[正式リリース索引](../versions/catalog.md)から対象を選びます。26.4.1の開発系列は履歴として参照できます。[正式26.4.1](../versions/26.4.1.md)に切り替える手順も収録しています。最新収録開発バージョンは [`26.4.1-rc-4`](26.4.1-rc-4.md) です。明示指定されたlauncher IDを下表から選びます。26.3開発バージョンは再現・移行用の履歴として保存しています。[^source-9c296fb69d][^source-e83de81a07]
 
 このディレクトリは Java Editionの収録済みsnapshot、pre-release、release candidateを、Mojang 公式 version manifest の ID へ完全一致させて扱います。開発バージョンは仕様変更・削除や world 破損の可能性があるため、正式リリースの [`../versions/catalog.md`](../versions/catalog.md) とは分離しています。version manifestではいずれも`type: snapshot`です。
 

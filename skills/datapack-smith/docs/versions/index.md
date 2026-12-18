@@ -56,6 +56,7 @@
 - [Java Edition 26.2](26.2.md) - Java Edition 26.2のdata pack format 107.1、仕様差分、JSONパラメータと生成規則。
 - [Java Edition 26.3](26.3.md) - Java Edition 26.3のdata pack format 121.0、仕様差分、JSONパラメータと生成規則。
 - [Java Edition 26.4](26.4.md) - Deep Freezeの正式リリース。format 129.0、コマンドとcontext検証、Dispenser、流体とworldgenの確定差分。
+- [Java Edition 26.4.1](26.4.1.md) - Deep Freezeの正式hotfix。format 129.0、旧チャンクの移行修正と構造NBTのDataVersion 5141。
 
 ## Playbook
 

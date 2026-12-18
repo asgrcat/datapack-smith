@@ -8,7 +8,7 @@ sources: [{"resource": "/sources.md", "title": "資料と検証方針", "id": "s
 
 # データ駆動JSONパラメータ索引
 
-正式26.4は[26.4の確定仕様と移行表](../reference/26.4-migration.md)を参照します。開発バージョンを明示指定する場合は、[開発バージョン境界](#264開発バージョン境界)から対象IDを選びます。
+正式26.4.1は[hotfixの差分](../versions/26.4.1.md)、正式26.4は[26.4の確定仕様と移行表](../reference/26.4-migration.md)を参照します。開発バージョンを明示指定する場合は、[開発バージョン境界](#264開発バージョン境界)から対象IDを選びます。
 
 この索引は、主要なデータ駆動JSONを「何のための値か」から選び、対象の正式リリースで有効な形へ絞るための入口です。フィールド名だけでなく、表示・保存・ゲーム判定のどれを変えるか、データパックで新しい挙動を追加できる範囲、バージョン境界を扱います。
 
@@ -104,6 +104,7 @@ JSONは「Minecraftのあらゆる物を自由に定義できる設定ファイ�
 | [26.2](../versions/26.2.md) | component type追加 | worldgen追加・rename | predicate互換性変更 | predicate互換性変更 |
 | [26.3](../versions/26.3.md) | fuel・pot・sign・animationを再編 | feature／carver・noise・spawnを再編 | 数値provider整数／float分割 | 26.2を基底にJAR照合 |
 | [26.4](../versions/26.4.md) | dispense_behavior・split_lines | Ice Caves・upscale・fluid state | Coldの位置依存効果・context検証 | 26.3／RC 2とJAR照合 |
+| [26.4.1](../versions/26.4.1.md) | 26.4を継承 | 旧チャンクの高さマップの移行、構造NBTのDataVersion 5141 | 26.4を継承 | 26.4／RC 4とJAR照合 |
 
 ### event・条件・生成resource
 
@@ -134,6 +135,7 @@ patchリリースを含む全正式リリースの履歴は各versionページ�
 | [26.2](../versions/26.2.md) | entity component-map化 | entity condition非互換 | entity condition非互換 | 26.1形 | entity condition非互換 |
 | [26.3](../versions/26.3.md) | type・condition・参照統一 | root背景・trigger条件変更 | provider・modifier型変更 | brewing・cookingtime必須 | type・condition・数値型変更 |
 | [26.4](../versions/26.4.md) | context検証・equipment.saddle | trigger context、Ice Ballの討伐 | 再帰と必須contextの検証 | 新建材とFreezingのbrewing | command_modifierと射出値域 |
+| [26.4.1](../versions/26.4.1.md) | 26.4を継承 | 26.4を継承 | 26.4を継承 | 26.4を継承 | 26.4を継承 |
 
 この表の`継承`はpack formatが同じという意味ではありません。familyに直接のparameter変更が記録されていない場合でも、folder、text component、predicate、resource IDなど周辺codecが変わることがあります。
 
